@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties for Sale | Elite Builders</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ELITE <span>BUILDERS</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">All Projects</a></li>
+            <li><a href="sale.html" class="active">Ready to Sale</a></li>
+            <li><a href="rent.html">For Rent</a></li>
+            <li><a href="sold.html">Sold</a></li>
+        </ul>
+    </nav>
+        <header class="page-header" style="text-align: center; padding: 60px 20px; background: rgba(255,255,255,0.02);">
+        <span class="luxury-label" style="color: var(--gold); letter-spacing: 5px; font-size: 12px; text-transform: uppercase;">Available Now</span>
+        <h1 style="font-family: 'Cinzel', serif; font-size: 3rem; margin-top: 10px;">Properties <span>Ready for Sale</span></h1>
+    </header>
+
+<section class="inventory">
+        <div class="nav-search" style="margin: 0 auto 40px auto; width: 100%; max-width: 500px;">
+            <i class='bx bx-search'></i>
+            <input type="text" id="propertySearch" placeholder="Search by Building or BHK...">
+        </div>
+
+        <div class="property-container" id="property-list" data-page="Ready to Sale"></div>
+    </section>
+
+
+    <section class="inventory">
+    <div class="property-container" id="property-list" data-page="Ready to Sale"></div>
+</section>
+
+    
+    
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;500&display=swap');
+
+/* --- 1. THE COLOR ENGINE --- */
+:root {
+    --bg-main: #FAFAFA;       
+    --card-bg: #FFFFFF;       
+    --gold: #B8860B;          
+    --text-main: #1A1A1A;     
+    --text-gray: #666666;     
+    --border: rgba(0, 0, 0, 0.1);
+    --navbar-bg: rgba(250, 250, 250, 0.95);
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body.dark-mode {
+    --bg-main: #050505;       
+    --card-bg: #121212;       
+    --gold: #D4AF37;          
+    --text-main: #F0F0F0;
+    --text-gray: #888888;
+    --border: rgba(255, 255, 255, 0.08);
+    --navbar-bg: rgba(5, 5, 5, 0.95);
+}
+
+/* --- 2. BASE RESET --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-main);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.3s ease;
+}
+
+/* --- 3. NAVBAR STYLES --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    background: var(--navbar-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.logo span { color: var(--gold); font-weight: 800; }
+
+.nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+.theme-switch {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+/* --- 4. HERO SECTION --- */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600');
+    background-size: cover;
+    background-position: center;
+    padding: 0 6%;
+}
+
+.hero-content { max-width: 800px; }
+
+.luxury-label {
+    display: block;
+    color: var(--gold);
+    letter-spacing: 6px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 span { color: var(--gold); }
+
+.hero-content p { color: #ccc; margin-bottom: 30px; letter-spacing: 1px; }
+
+.explore-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.explore-btn:hover { background: var(--gold); color: #000; }
+
+/* --- 5. BUILDING GALLERY (The Fix for image_2cf5df.jpg) --- */
+.building-gallery {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 15px;
+    padding: 40px 6%;
+    height: 600px; /* Fixed Height */
+    width: 100%;
+    overflow: hidden; /* SAFETY: Prevents images from leaking out */
+    background: var(--bg-main);
+}
+
+.main-building-img {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.main-building-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Forces image to stay in box */
+    border: 1px solid var(--border);
+}
+
+.building-thumbnails {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    height: 100%;
+}
+
+.building-thumbnails img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    transition: transform 0.3s;
+}
+
+/* --- 6. PROPERTY CARDS & INVENTORY --- */
+.inventory { 
+    padding: 80px 6%; 
+    clear: both; /* SAFETY: Clears any floats */
+    background: var(--bg-main); 
+}
+
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 { font-family: 'Cinzel', serif; font-size: 2rem; text-transform: uppercase; }
+.underline { width: 50px; height: 2px; background: var(--gold); margin: 10px auto; }
+
+/* Search Bar Styling */
+.nav-search {
+    position: relative;
+    max-width: 450px;
+    margin: 0 auto 50px auto;
+}
+.nav-search i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+}
+.nav-search input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.property-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.card:hover { transform: translateY(-8px); border-color: var(--gold); }
+
+.image-container { position: relative; height: 250px; overflow: hidden; }
+.card-img { width: 100%; height: 100%; object-fit: cover; }
+
+.card-info { padding: 25px; text-align: center; }
+.card-info h3 { font-family: 'Cinzel', serif; margin-bottom: 8px; }
+
+.location { color: var(--text-gray); font-size: 12px; margin-bottom: 15px; }
+
+.whatsapp-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.whatsapp-btn:hover { background: var(--gold); color: #fff; }
+
+/* --- 7. RESPONSIVE --- */
+@media (max-width: 900px) {
+    .building-gallery { 
+        grid-template-columns: 1fr; 
+        height: auto; 
+    }
+    .main-building-img { height: 300px; }
+    .building-thumbnails { height: 300px; margin-top: 15px; }
+}
